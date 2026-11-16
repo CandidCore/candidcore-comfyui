@@ -64,6 +64,18 @@ install_from_link() {
   echo ">> Candidcore installed from your link: nodes and workflows (folder Candidcore in the workflow list)"
 }
 
+# A download code is the short form of the link: the two blocks at the end of it, written with a dash (or a slash) between them.
+# It also accepts the whole link. CANDIDCORE_LINK wins when both are set.
+if [ -z "${CANDIDCORE_LINK:-}" ] && [ -n "${CANDIDCORE_CODE:-}" ]; then
+  code=$(printf %s "$CANDIDCORE_CODE" | tr -d '[:space:]"')
+  case "$code" in
+    http://*|https://*) CANDIDCORE_LINK="$code" ;;
+    *[!0-9A-Za-z/-]*|"") echo ">> CANDIDCORE_CODE may only hold letters, digits and one dash: copy it again" ;;
+    *-*|*/*) CANDIDCORE_LINK="https://www.candidcoreai.com/a/downloads/-/${code%%[-/]*}/${code#*[-/]}" ;;
+    *) echo ">> CANDIDCORE_CODE needs a dash between its two blocks: copy it again" ;;
+  esac
+fi
+
 STAMP=/workspace/candidcore_extra/link.sha
 if [ -n "${CANDIDCORE_LINK:-}" ]; then
   case "$CANDIDCORE_LINK" in
