@@ -92,8 +92,8 @@ if [ -n "${CANDIDCORE_LINK:-}" ]; then
   esac
 fi
 
-# Models: CANDIDCORE_MODELS (for example base, or base,qwen,loras) downloads those groups in the background; ComfyUI opens at once.
-# Files that are already on the volume are skipped, so this is quick on later starts. CIVITAI_TOKEN is needed for the loras group.
+# Models: CANDIDCORE_MODELS (for example base, or base,ideogram,loras; the old name qwen still gets ideogram) downloads those groups in the background; ComfyUI opens at once.
+# Files that are already on the volume are skipped, so this is quick on later starts. CIVITAI_TOKEN is needed for the loras group, HF_TOKEN (after accepting the Ideogram 4.6 licence on Hugging Face) for ideogram.
 if [ -n "${CANDIDCORE_MODELS:-}" ]; then
   DL=/workspace/candidcore_extra/models/download_models.sh
   if [ -f "$DL" ]; then

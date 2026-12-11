@@ -19,9 +19,9 @@ RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:${PATH}"
 RUN pip install --upgrade pip
 
-# The Qwen Image 2.1 nodes need ComfyUI 0.43 or newer, the MiniMax H3 and Depth Anything 3 nodes (workflows 05 and 05b) 0.47 or newer.
-# 0.47.0 is the version the workflows were tested on.
-ARG COMFYUI_REF=v0.47.0
+# The Ideogram 4.6 nodes (01 dataset, Edit Kit) need ComfyUI 0.48.0 or newer, the MiniMax H3 and Depth Anything 3 nodes (workflows 05 and 05b) 0.47 or newer.
+# 0.48.0 is the version the workflows were tested on.
+ARG COMFYUI_REF=v0.48.0
 RUN git clone https://github.com/comfyanonymous/ComfyUI.git /opt/ComfyUI \
     && cd /opt/ComfyUI && git checkout ${COMFYUI_REF}
 WORKDIR /opt/ComfyUI
